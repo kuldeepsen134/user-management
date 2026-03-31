@@ -1,0 +1,67 @@
+Machine Test – Nodejs Developer
+Task: Multi-Tenant User Management System
+Allotted Time: 2 Hours 30 minutes
+
+Problem Statement
+➢ Design and implement a backend system that supports multiple tenants (masters).
+➢ Each master must have an isolated database.
+➢ The system should support two separate user flows:
+• Public signup/login users
+• Users created by masters
+➢ These two types of users must not be able to log into each other's systems.
+➢ Each master should be able to create users, and their data must be stored and
+accessed only within that master's database.
+➢ All CRUD operations must be strictly tenant-specific.
+➢ There will be a Superadmin who can create multiple masters.
+
+Requirements
+• Superadmin can create multiple masters
+• Each master must have a separate database
+• Masters can create their own users
+• Public signup users must belong to a separate system
+• Master-created users must belong to a separate system
+• Cross-login must not be allowed
+• All CRUD operations must be performed in the correct tenant database
+
+API Endpoints
+Module Endpoints
+Superadmin APIs
+POST /superadmin/login
+POST /superadmin/master
+GET /superadmin/masters
+Master APIs
+POST /master/login
+POST /master/user
+GET /master/users
+Public User APIs
+POST /auth/signup
+POST /auth/login
+GET /auth/profile
+Master User APIs
+POST /master/user/login
+GET /master/user/profile
+Common CRUD APIs
+POST /data
+GET /data
+GET /data/:id
+PUT /data/:id
+DELETE /data/:id
+
+Guidelines
+• Use MongoDB as database
+• Use Redis caching for menu listing
+• Follow clean modular code structure
+• Implement validations and error handling
+
+Deliverables
+• Working backend APIs
+• MongoDB schema design
+• GitHub repository
+• README with setup instructions
+
+Evaluation Criteria
+• Architecture & Database Design
+• Authentication & Access Control
+• Tenant-Specific APIs & CRUD
+• Code Quality
+ALL THE BEST!
